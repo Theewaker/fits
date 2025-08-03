@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - FitGear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cult-theme">
+  <header>
+    <h1>Your Cart</h1>
+    <a href="products.php" style="margin-left: 20px;">← Continue Shopping</a>
+  </header>
+
+  <main class="cart-page">
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </main>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('fitgear_cart')) || [];
+    const cartContainer = document.getElementById('cart-items');
+    const summary = document.getElementById('cart-summary');
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+      let total = 0;
+      cart.forEach(item => {
+        const price = parseInt(item.price.replace(/[^0-9]/g, ''));
+        total += price;
+
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" width="100">
+            <div>
+              <h3>${item.name}</h3>
+              <p>${item.price}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      summary.innerHTML = `<h3>Total: ₹${total}</h3><button onclick="checkout()">Proceed to Checkout</button>`;
+    }
+
+    function checkout() {
+      alert("Checkout coming soon!");
+    }
+  </script><script>
+  const cart = JSON.parse(localStorage.getItem('fitgear_cart')) || [];
+  const cartContainer = document.getElementById('cart-items');
+  const summary = document.getElementById('cart-summary');
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+  } else {
+    let total = 0;
+    cart.forEach(item => {
+      const price = parseInt(item.price.replace(/[^0-9]/g, ''));
+      total += price;
+
+      cartContainer.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.image}" width="100">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    summary.innerHTML = `<h3>Total: ₹${total}</h3><button onclick="checkout()">Proceed to Checkout</button>`;
+  }
+
+  function checkout() {
+    // redirect to payment.html
+    window.location.href = "payment.html";
+  }
+</script>
+
+</body>
+</html>
